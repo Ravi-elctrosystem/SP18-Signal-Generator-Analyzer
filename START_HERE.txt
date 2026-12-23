@@ -1,0 +1,50 @@
+EE4999 SP18 | Windows 11
+1. Right-click the ZIP and choose Extract All. Use a new, writable folder.
+2. Open the SP18_Final subfolder and double-click START_SP18.bat.
+3. Keep the black window open. The first run installs dependencies. Wait for 46 tests.
+4. Chrome opens automatically if detected. Otherwise use the printed local URL.
+5. To stop, press Ctrl+C in the black window. If asked to terminate batch job, press Y.
+6. Reopen with the same launcher. Do not move the folder after installation.
+
+Requires 64-bit Python 3.12 with py launcher, plus internet for setup.
+If setup fails, save the final error lines. To rebuild, close the app and extract
+a fresh copy into another empty folder. No administrator or PowerShell changes needed.
+
+This build includes generator, sweep comparison, sampling experiments and Audio Processing Lab.
+Select Microphone, Upload or Demo clip. It does not push or deploy code.
+For sharing source, use the original ZIP, never your installed .venv folder.
+
+FIRST TEST
+Audio Processing Lab > Demo clip > Taps > 5 dB > De-click > Balanced.
+Play Filter input, Filter output and Removed sound. Expect about 17.92 dB.
+Try Rumble > Wind reduction > 90 Hz. Expect about 38.78 dB at 5 dB input.
+
+FOR A RECORDING
+Choose Upload and select SP18_input.wav or record using Microphone.
+Set Add interference to None. Try De-click, Balanced. Listen to 17-20 seconds
+of the original tapping example. Compare with Combined. Words in Removed
+sound indicate possible speech loss. Save output WAV and measurements CSV.
+Personal recordings are excluded from this package.
+
+Try the comparison
+Choose Audio Processing Lab > Upload. Select your original MP3.
+Enter Start = 45 seconds and Duration = 20 seconds. Press Enter after each.
+Choose White noise and 5 dB. Leave the notch at 1000 Hz.
+Scroll below the players. Compare 11 low-pass cutoffs, the notch and bypass.
+The chart highlights the highest measured output SNR, without changing playback.
+Select Low-pass and adjust the cutoff to 1000 Hz to hear that setting.
+Expand the table for RMSE and frequency responses. Download comparison CSV.
+Switch to 1 kHz tone and Notch to test a narrow interference. Use low volume.
+No comparison appears when interference is None.
+
+RESTORATION MODES
+1. Original song: choose Upload, start 45, duration 20, White noise, 5 dB.
+Choose Known-noise cancellation. The app subtracts the exact added sequence.
+Look for the maximum error and WAV match message. Download output WAV.
+2. Switch to Adaptive, Balanced, 0-8000 Hz. Listen again. Try Gentle for less
+distortion, Strong for more suppression, or narrow the band to reduce treble hiss.
+3. For an ALREADY noisy unedited SP18 export, choose Upload, start 0, None,
+then Recover seed-7 WAV. This estimates the strength of the seed-7 noise.
+For other noisy music use None and Adaptive. No ground-truth SNR is shown.
+If the seed match fails, use the original unfiltered WAV at 16 kHz mono.
+The 3400 Hz low-pass output already lost treble. Always start from filter input.

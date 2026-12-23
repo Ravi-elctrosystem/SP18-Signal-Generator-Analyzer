@@ -9,6 +9,7 @@ def generate_signal(
     sampling_rate: float,
     duration: float,
     phase_deg: float = 0.0,
+    duty: float = 0.5,
 ):
     """Return (time, samples) for a selected periodic waveform."""
     if sampling_rate <= 0:
@@ -26,12 +27,14 @@ def generate_signal(
     angle = 2 * np.pi * frequency * time + phase_rad
 
     key = waveform.strip().lower()
-    if key == "sine":
+    if key == "sinc":
+        samples = amplitude * np.sinc(frequency * (time - duration/2))
+    elif key == "sine":
         samples = amplitude * np.sin(angle)
     elif key == "cosine":
         samples = amplitude * np.cos(angle)
     elif key == "square":
-        samples = amplitude * scipy_signal.square(angle)
+        samples = amplitude * scipy_signal.square(angle, duty=duty)
     elif key == "triangular":
         samples = amplitude * scipy_signal.sawtooth(angle, width=0.5)
     elif key == "sawtooth":
